@@ -1,0 +1,251 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {
+    };
+    objectVersion = 56;
+    objects = {
+
+/* Begin PBXBuildFile section */
+        000000000000000000000016 /* BananzeeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005 /* BananzeeApp.swift */; };
+        000000000000000000000017 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000006 /* ContentView.swift */; };
+        000000000000000000000018 /* PencilPaperCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007 /* PencilPaperCanvas.swift */; };
+        000000000000000000000019 /* PencilShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000008 /* PencilShapes.swift */; };
+        00000000000000000000001A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000009 /* Models.swift */; };
+        00000000000000000000001B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+        000000000000000000000003 /* Bananzee.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bananzee.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        000000000000000000000005 /* BananzeeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BananzeeApp.swift; sourceTree = "<group>"; };
+        000000000000000000000006 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+        000000000000000000000007 /* PencilPaperCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilPaperCanvas.swift; sourceTree = "<group>"; };
+        000000000000000000000008 /* PencilShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilShapes.swift; sourceTree = "<group>"; };
+        000000000000000000000009 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+        00000000000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+        00000000000000000000001C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+        00000000000000000000000C /* Frameworks */ = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+        000000000000000000000002 = {
+            isa = PBXGroup;
+            children = (
+                000000000000000000000004 /* Bananzee */,
+                000000000000000000000015 /* Products */,
+            );
+            sourceTree = "<group>";
+        };
+        000000000000000000000004 /* Bananzee */ = {
+            isa = PBXGroup;
+            children = (
+                000000000000000000000005 /* BananzeeApp.swift */,
+                000000000000000000000006 /* ContentView.swift */,
+                000000000000000000000007 /* PencilPaperCanvas.swift */,
+                000000000000000000000008 /* PencilShapes.swift */,
+                000000000000000000000009 /* Models.swift */,
+                00000000000000000000000A /* Info.plist */,
+                00000000000000000000001C /* Assets.xcassets */,
+            );
+            path = Bananzee;
+            sourceTree = "<group>";
+        };
+        000000000000000000000015 /* Products */ = {
+            isa = PBXGroup;
+            children = (
+                000000000000000000000003 /* Bananzee.app */,
+            );
+            name = Products;
+            sourceTree = "<group>";
+        };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+        00000000000000000000000E /* Bananzee */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 000000000000000000000014 /* Build configuration list for PBXNativeTarget "Bananzee" */;
+            buildPhases = (
+                00000000000000000000000B /* Sources */,
+                00000000000000000000000C /* Frameworks */,
+                00000000000000000000000D /* Resources */,
+            );
+            buildRules = (
+            );
+            dependencies = (
+            );
+            name = Bananzee;
+            productName = Bananzee;
+            productReference = 000000000000000000000003 /* Bananzee.app */;
+            productType = "com.apple.product-type.application";
+        };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+        000000000000000000000001 /* Project object */ = {
+            isa = PBXProject;
+            attributes = {
+                BuildIndependentTargetsInParallel = YES;
+                LastUpgradeCheck = 1500;
+                TargetAttributes = {
+                    00000000000000000000000E = {
+                        CreatedOnToolsVersion = 15.0;
+                    };
+                };
+            };
+            buildConfigurationList = 000000000000000000000013 /* Build configuration list for PBXProject "Bananzee" */;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (
+                en,
+                Base,
+            );
+            mainGroup = 000000000000000000000002;
+            productRefGroup = 000000000000000000000015 /* Products */;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (
+                00000000000000000000000E /* Bananzee */,
+            );
+        };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+        00000000000000000000000D /* Resources */ = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                00000000000000000000001B /* Assets.xcassets in Resources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+        00000000000000000000000B /* Sources */ = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                000000000000000000000016 /* BananzeeApp.swift in Sources */,
+                000000000000000000000017 /* ContentView.swift in Sources */,
+                000000000000000000000018 /* PencilPaperCanvas.swift in Sources */,
+                000000000000000000000019 /* PencilShapes.swift in Sources */,
+                00000000000000000000001A /* Models.swift in Sources */,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+        00000000000000000000000F /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                GCC_NO_COMMON_BLOCKS = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+                ONLY_ACTIVE_ARCH = YES;
+                SDKROOT = iphoneos;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+                SWIFT_VERSION = 5.0;
+            };
+            name = Debug;
+        };
+        000000000000000000000010 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                ALWAYS_SEARCH_USER_PATHS = NO;
+                CLANG_ENABLE_MODULES = YES;
+                CLANG_ENABLE_OBJC_ARC = YES;
+                COPY_PHASE_STRIP = NO;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                ENABLE_STRICT_OBJC_MSGSEND = YES;
+                GCC_C_LANGUAGE_STANDARD = gnu17;
+                GCC_NO_COMMON_BLOCKS = YES;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                MTL_ENABLE_DEBUG_INFO = NO;
+                SDKROOT = iphoneos;
+                SWIFT_OPTIMIZATION_LEVEL = "-O";
+                SWIFT_VERSION = 5.0;
+            };
+            name = Release;
+        };
+        000000000000000000000011 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = Bananzee/Info.plist;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                LD_RUNPATH_SEARCH_PATHS = (
+                    "$(inherited)",
+                    "@executable_path/Frameworks",
+                );
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.bananzee.picturebook;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Debug;
+        };
+        000000000000000000000012 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_STYLE = Automatic;
+                CURRENT_PROJECT_VERSION = 1;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = Bananzee/Info.plist;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                LD_RUNPATH_SEARCH_PATHS = (
+                    "$(inherited)",
+                    "@executable_path/Frameworks",
+                );
+                MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = com.bananzee.picturebook;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+                TARGETED_DEVICE_FAMILY = "1,2";
+            };
+            name = Release;
+        };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+        000000000000000000000013 /* Build configuration list for PBXProject "Bananzee" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                00000000000000000000000F /* Debug */,
+                000000000000000000000010 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        000000000000000000000014 /* Build configuration list for PBXNativeTarget "Bananzee" */ = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                000000000000000000000011 /* Debug */,
+                000000000000000000000012 /* Release */,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+/* End XCConfigurationList section */
+    };
+    rootObject = 000000000000000000000001 /* Project object */;
+}
