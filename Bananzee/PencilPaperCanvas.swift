@@ -2,8 +2,18 @@ import Foundation
 import SwiftUI
 
 struct PencilPaperCanvas: View {
+    @Binding var selectedStamp: StampKind?
+    @Binding var placedStamps: [PlacedStamp]
+
     @State private var strokes: [PencilStroke] = []
     @State private var currentPoints: [CGPoint] = []
+
+    init(selectedStamp: Binding<StampKind?>, placedStamps: Binding<[PlacedStamp]>) {
+        _selectedStamp = selectedStamp
+        _placedStamps = placedStamps
+        _strokes = State(wrappedValue: [])
+        _currentPoints = State(wrappedValue: [])
+    }
 
     private let figures = [
         StickFigure(origin: CGPoint(x: 0.22, y: 0.50), scale: 0.23, seed: 11, hasHair: true),
@@ -20,42 +30,61 @@ struct PencilPaperCanvas: View {
 
     var body: some View {
         GeometryReader { geometry in
-            Canvas { context, size in
-                let rect = CGRect(origin: .zero, size: size)
-                context.fill(Path(rect), with: .color(paper))
-                context.fill(PaperGrainShape(seed: 7).path(in: rect), with: .color(grain))
-                context.stroke(NotebookLinesShape().path(in: rect), with: .color(line), lineWidth: 1)
-                context.stroke(MarginLineShape().path(in: rect), with: .color(margin), lineWidth: 1.2)
+            ZStack(alignment: .topLeading) {
+                Canvas { context, size in
+                    let rect = CGRect(origin: .zero, size: size)
+                    context.fill(Path(rect), with: .color(paper))
+                    context.fill(PaperGrainShape(seed: 7).path(in: rect), with: .color(grain))
+                    context.stroke(NotebookLinesShape().path(in: rect), with: .color(line), lineWidth: 1)
+                    context.stroke(MarginLineShape().path(in: rect), with: .color(margin), lineWidth: 1.2)
 
-                for figure in figures {
-                    context.stroke(
-                        StickFigureShape(figure: figure).path(in: rect),
-                        with: .color(pencil),
-                        lineWidth: 1.5
-                    )
+                    for figure in figures {
+                        context.stroke(
+                            StickFigureShape(figure: figure).path(in: rect),
+                            with: .color(pencil),
+                            lineWidth: 1.5
+                        )
+                    }
+
+                    for stroke in strokes {
+                        context.stroke(
+                            PencilStrokeShape(stroke: stroke).path(in: rect),
+                            with: .color(pencil),
+                            lineWidth: 1.7
+                        )
+                    }
+
+                    if !currentPoints.isEmpty {
+                        let current = PencilStroke(points: currentPoints, seed: 999)
+                        context.stroke(
+                            PencilStrokeShape(stroke: current).path(in: rect),
+                            with: .color(pencil),
+                            lineWidth: 1.7
+                        )
+                    }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                for stroke in strokes {
-                    context.stroke(
-                        PencilStrokeShape(stroke: stroke).path(in: rect),
-                        with: .color(pencil),
-                        lineWidth: 1.7
-                    )
-                }
-
-                if !currentPoints.isEmpty {
-                    let current = PencilStroke(points: currentPoints, seed: 999)
-                    context.stroke(
-                        PencilStrokeShape(stroke: current).path(in: rect),
-                        with: .color(pencil),
-                        lineWidth: 1.7
-                    )
+                ForEach(placedStamps) { stamp in
+                    Image(stamp.kind.imageName)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(
+                            width: min(geometry.size.width, geometry.size.height) * stamp.kind.relativeSize,
+                            height: min(geometry.size.width, geometry.size.height) * stamp.kind.relativeSize
+                        )
+                        .position(
+                            x: stamp.center.x * geometry.size.width,
+                            y: stamp.center.y * geometry.size.height
+                        )
+                        .allowsHitTesting(false)
                 }
             }
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { value in
+                        guard selectedStamp == nil else { return }
                         guard geometry.size.width > 0, geometry.size.height > 0 else { return }
                         let location = CGPoint(
                             x: value.startLocation.x + value.translation.width,
@@ -73,14 +102,41 @@ struct PencilPaperCanvas: View {
                             currentPoints.append(point)
                         }
                     }
-                    .onEnded { _ in
+                    .onEnded { value in
+                        guard geometry.size.width > 0, geometry.size.height > 0 else { return }
+
+                        if let stamp = selectedStamp {
+                            let translation = value.translation
+                            let dragDistance = sqrt(translation.width * translation.width + translation.height * translation.height)
+                            guard dragDistance < 12 else { return }
+                            let location = CGPoint(
+                                x: value.startLocation.x + translation.width,
+                                y: value.startLocation.y + translation.height
+                            )
+                            let point = CGPoint(
+                                x: location.x / geometry.size.width,
+                                y: location.y / geometry.size.height
+                            )
+                            guard (0.0...1.0).contains(point.x), (0.0...1.0).contains(point.y) else { return }
+                            placedStamps.append(PlacedStamp(kind: stamp, center: point))
+                            currentPoints = []
+                            return
+                        }
+
                         guard !currentPoints.isEmpty else { return }
                         strokes.append(PencilStroke(points: currentPoints, seed: Int.random(in: 0...100_000)))
                         currentPoints = []
                     }
             )
-            .accessibilityLabel("Pencil drawing paper. Drag to draw.")
+            .accessibilityLabel(accessibilityText)
         }
+    }
+
+    private var accessibilityText: String {
+        guard let stamp = selectedStamp else {
+            return "Pencil drawing paper. Drag to draw."
+        }
+        return "Stamp paper. Tap to place \(stamp.title)."
     }
 
     private func distance(_ first: CGPoint, _ second: CGPoint) -> Double {

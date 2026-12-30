@@ -12,6 +12,7 @@
         000000000000000000000018 /* PencilPaperCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007 /* PencilPaperCanvas.swift */; };
         000000000000000000000019 /* PencilShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000008 /* PencilShapes.swift */; };
         00000000000000000000001A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000009 /* Models.swift */; };
+        00000000000000000000001B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -22,6 +23,7 @@
         000000000000000000000008 /* PencilShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilShapes.swift; sourceTree = "<group>"; };
         000000000000000000000009 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
         00000000000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+        00000000000000000000001C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +54,7 @@
                 000000000000000000000008 /* PencilShapes.swift */,
                 000000000000000000000009 /* Models.swift */,
                 00000000000000000000000A /* Info.plist */,
+                00000000000000000000001C /* Assets.xcassets */,
             );
             path = Bananzee;
             sourceTree = "<group>";
@@ -121,6 +124,7 @@
             isa = PBXResourcesBuildPhase;
             buildActionMask = 2147483647;
             files = (
+                00000000000000000000001B /* Assets.xcassets in Resources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
